@@ -1,3 +1,4 @@
+Python
 PHI_DONG_GOI = 10000
 
 mon = [
@@ -19,7 +20,6 @@ def xem_gio_hang():
 
 def thanh_toan(tien_khach_dua):
     pass
-
 
 if __name__ == "__main__":
     print("Đặt món căng tin")
