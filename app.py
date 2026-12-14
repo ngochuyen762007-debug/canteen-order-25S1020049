@@ -1,4 +1,4 @@
-Python
+
 PHI_DONG_GOI = 10000
 
 mon = [
@@ -14,15 +14,28 @@ def them_vao_gio(ma_mon, so_luong):
     pass
 
 
-def xem_gio_hang():
-    pass
 
+def xem_gio_hang():
+    if not gio_hang:
+        print("Giỏ hàng đang trống.")
+        return 0
+
+    tong_tien = 0
+    for ma_mon, so_luong in gio_hang.items():
+        for m in mon:
+            if m["ma"] == ma_mon:
+                thanh_tien = m["gia"] * so_luong
+                tong_tien += thanh_tien
+                print(f"- {m['ten']}: SL {so_luong} - Thành tiền: {thanh_tien}đ")
+                break
+    return tong_tien
 
 def thanh_toan(tien_khach_dua):
     pass
 
 if __name__ == "__main__":
     print("Đặt món căng tin")
-    print("Thêm M01 (2 cái):", them_vao_gio("M01", 2))
-    print("Thêm M99 (không tồn tại):", them_vao_gio("M99", 1))
-    print("Giỏ hàng:", gio_hang)
+    them_vao_gio("M01", 2)
+    them_vao_gio("M03", 1)
+    tong = xem_gio_hang()
+    print("Tổng tiền các món:", tong)
