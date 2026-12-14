@@ -32,10 +32,12 @@ def xem_gio_hang():
 
 def thanh_toan(tien_khach_dua):
     pass
-
 if __name__ == "__main__":
     print("Đặt món căng tin")
     them_vao_gio("M01", 2)
     them_vao_gio("M03", 1)
     tong = xem_gio_hang()
     print("Tổng tiền các món:", tong)
+    print("Thanh toán thiếu tiền (10000đ):", thanh_toan(10000))
+    print("Thanh toán đủ (50000đ) - Tiền thừa:", thanh_toan(50000))
+    print("Giỏ sau thanh toán:", gio_hang)
