@@ -1,4 +1,3 @@
-
 PHI_DONG_GOI = 10000
 
 mon = [
@@ -11,8 +10,21 @@ gio_hang = {}  # mã món -> số lượng trong giỏ
 
 
 def them_vao_gio(ma_mon, so_luong):
-    pass
+    mon_tim_thay = None
+    for m in mon:
+        if m["ma"] == ma_mon:
+            mon_tim_thay = m
+            break
 
+    if mon_tim_thay is None or so_luong <= 0:
+        return False
+
+    so_luong_moi = gio_hang.get(ma_mon, 0) + so_luong
+    if so_luong_moi > mon_tim_thay["con_lai"]:
+        return False
+
+    gio_hang[ma_mon] = so_luong_moi
+    return True
 
 
 def xem_gio_hang():
@@ -30,8 +42,32 @@ def xem_gio_hang():
                 break
     return tong_tien
 
+
 def thanh_toan(tien_khach_dua):
-    pass
+    if not gio_hang:
+        return -1
+
+    tong_tien_mon = 0
+    for ma_mon, so_luong in gio_hang.items():
+        for m in mon:
+            if m["ma"] == ma_mon:
+                tong_tien_mon += m["gia"] * so_luong
+                break
+
+    so_tien_phai_tra = tong_tien_mon + PHI_DONG_GOI
+    if tien_khach_dua < so_tien_phai_tra:
+        return -1
+
+    for ma_mon, so_luong in gio_hang.items():
+        for m in mon:
+            if m["ma"] == ma_mon:
+                m["con_lai"] -= so_luong
+                break
+
+    gio_hang.clear()
+    return tien_khach_dua - so_tien_phai_tra
+
+
 if __name__ == "__main__":
     print("Đặt món căng tin")
     them_vao_gio("M01", 2)
